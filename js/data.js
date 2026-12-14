@@ -43,7 +43,7 @@ const PROJECTS = [
   },
   {
     title: "GökArslan",
-    status: "İyileştiriliyor",
+    status: "Geliştirme Aşamasında",
     isActive: false,
     description:
       "Staj sürecinde temelleri atılan, ilişkisel veritabanı mimarisi üzerine kurulu havacılık yönetim masaüstü uygulaması.",

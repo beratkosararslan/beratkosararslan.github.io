@@ -3,6 +3,31 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
+   0. SABİT ARKA PLAN CANVAS VE GENEL KAPSAYICI (CONTAINER)
+   -------------------------------------------------------------------------- */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+/* --------------------------------------------------------------------------
    1. ÜST MENÜ (HEADER & NAVBAR)
    -------------------------------------------------------------------------- */
 .site-header {
@@ -10,7 +35,7 @@
   top: 0;
   z-index: 100;
   height: var(--header-height);
-  background-color: rgba(5, 5, 5, 0.85);
+  background-color: rgba(11, 13, 17, 0.86);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-color);
 }
@@ -33,7 +58,7 @@
 }
 
 .logo:hover {
-  color: var(--accent);
+  color: var(--accent-secondary);
 }
 
 .nav-links {
@@ -62,7 +87,7 @@
   bottom: 0;
   width: 100%;
   height: 2px;
-  background-color: var(--accent);
+  background-color: var(--accent-border);
   box-shadow: 0 0 10px var(--accent-glow);
   border-radius: 2px;
 }
@@ -93,18 +118,20 @@
 
 .btn-primary {
   background-color: var(--accent);
-  color: var(--bg-main);
+  color: var(--text-primary);
+  border-color: var(--accent-border);
 }
 
 .btn-primary:hover {
   background-color: var(--accent-hover);
-  color: var(--bg-main);
+  color: #ffffff;
+  border-color: var(--accent-text);
   box-shadow: 0 0 22px var(--accent-glow);
 }
 
 .btn-secondary {
   background-color: var(--bg-surface);
-  color: var(--text-subtitle);
+  color: var(--accent-secondary);
   border-color: var(--border-color);
 }
 
@@ -121,7 +148,14 @@
 }
 
 .page-section {
-  padding-block: var(--space-16);
+  min-height: calc(100vh - var(--header-height) - 73px);
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-12);
+}
+
+.page-section > .container {
+  width: 100%;
 }
 
 .page-title {
@@ -145,14 +179,26 @@
   padding-block: var(--space-12);
 }
 
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: center;
+  gap: var(--space-8);
+}
+
 .hero-content {
-  max-width: 720px;
+  max-width: 580px;
+}
+
+.hero-sphere-slot {
+  width: 100%;
+  height: 340px;
 }
 
 .hero-eyebrow {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: var(--space-3);
 }
 
@@ -164,13 +210,13 @@
 .hero-subtitle {
   font-size: var(--text-xl);
   font-weight: 500;
-  color: var(--text-subtitle);
+  color: var(--accent-secondary);
   margin-bottom: var(--space-6);
 }
 
 .hero-description {
   font-size: var(--text-lg);
-  max-width: 580px;
+  max-width: 540px;
   margin-bottom: var(--space-8);
 }
 
@@ -197,6 +243,13 @@
   font-size: var(--text-lg);
 }
 
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
 .skills-box {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
@@ -206,7 +259,7 @@
 
 .skills-title {
   font-size: var(--text-lg);
-  color: var(--text-subtitle);
+  color: var(--accent-secondary);
   margin-bottom: var(--space-4);
 }
 
@@ -233,9 +286,9 @@
 }
 
 .skills-list li:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background-color: var(--accent-glow);
+  color: var(--text-primary);
+  border-color: var(--accent-border);
+  background-color: var(--accent-surface);
   box-shadow: 0 0 14px var(--accent-glow);
   transform: translateY(-2px);
 }
@@ -284,7 +337,7 @@
 
 .project-card-top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
   margin-bottom: var(--space-3);
@@ -292,13 +345,17 @@
 
 .project-title {
   font-size: var(--text-xl);
+  line-height: 1.15;
 }
 
 .status-badge {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
+  line-height: 1;
   white-space: nowrap;
-  padding: 0.25rem 0.65rem;
+  padding: 0.35rem 0.65rem;
   border-radius: 999px;
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-color);
@@ -306,9 +363,9 @@
 }
 
 .status-badge.status-active {
-  background-color: var(--accent-glow);
+  background-color: var(--accent-surface);
   border-color: var(--accent-border);
-  color: var(--accent);
+  color: var(--text-primary);
 }
 
 .project-description {
@@ -343,11 +400,12 @@
 .project-link {
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-secondary);
+  transition: color var(--transition-fast);
 }
 
 .project-link:hover {
-  color: var(--accent-hover);
+  color: var(--accent-text);
   text-decoration: underline;
 }
 
@@ -420,12 +478,12 @@
 }
 
 .social-links a:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-border);
   box-shadow: 0 0 18px var(--accent-glow);
 }
 
 .social-links a:hover::after {
-  color: var(--accent);
+  color: var(--accent-text);
   transform: translate(2px, -2px);
 }
 
@@ -481,8 +539,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
+  background-color: var(--accent-text);
+  box-shadow: 0 0 10px var(--accent-glow);
   flex-shrink: 0;
 }
 
@@ -511,7 +569,7 @@
 .form-group label {
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--text-subtitle);
+  color: var(--accent-secondary);
 }
 
 .form-group input,
@@ -534,7 +592,7 @@
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--accent-border);
   box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
@@ -552,7 +610,7 @@
 }
 
 .form-status.success {
-  color: var(--accent);
+  color: var(--accent-secondary);
 }
 
 .form-status.error {
@@ -585,13 +643,37 @@
 }
 
 .footer-link:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* --------------------------------------------------------------------------
    8. DUYARLI TASARIM (MOBİL VE TABLET UYUMU)
    -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .hero {
+    min-height: auto;
+    padding-block: var(--space-12);
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-sphere-slot {
+    height: 240px;
+  }
+}
+
 @media (max-width: 768px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+
   .site-header {
     height: auto;
     padding-block: var(--space-3);
@@ -617,6 +699,8 @@
   }
 
   .page-section {
+    min-height: auto;
+    display: block;
     padding-block: var(--space-12);
   }
 
