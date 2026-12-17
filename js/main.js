@@ -3,7 +3,7 @@
    ========================================================================== */
 
 // İleride Formspree veya Web3Forms bağladığında API adresini buraya yazacaksın.
-// Boş bırakıldığı sürece form yerel test modunda çalışır.
+// Boş bırakıldığı sürece ziyaretçi doğrudan e-postaya yönlendirilir.
 const FORM_ENDPOINT = "";
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* --------------------------------------------------------------------------
-   1. PROJE KARTLARINI DİNAMİK OLUŞTURMA (projeler.html)
+1. PROJE KARTLARINI DİNAMİK OLUŞTURMA (projeler.html)
    -------------------------------------------------------------------------- */
 function renderProjects() {
   const grid = document.getElementById("projects-grid");
@@ -21,7 +21,6 @@ function renderProjects() {
   // Başka bir sayfadaysak (grid yoksa) veya veri yüklenmediyse fonksiyondan çık
   if (!grid || typeof PROJECTS === "undefined") return;
 
-  // HTML'deki geçici placeholder yazısını temizle
   grid.innerHTML = "";
 
   PROJECTS.forEach((project) => {
@@ -90,7 +89,7 @@ function renderProjects() {
 }
 
 /* --------------------------------------------------------------------------
-   2. E-POSTA KOPYALAMA BUTONU (iletisim.html)
+2. E-POSTA KOPYALAMA BUTONU (iletisim.html)
    -------------------------------------------------------------------------- */
 function initCopyEmail() {
   const copyBtn = document.getElementById("copy-email-btn");
@@ -129,7 +128,7 @@ function showCopiedState(button) {
 }
 
 /* --------------------------------------------------------------------------
-   3. İLETİŞİM FORMU DOĞRULAMA VE GÖNDERİM (iletisim.html)
+3. İLETİŞİM FORMU DOĞRULAMA VE GÖNDERİM (iletisim.html)
    -------------------------------------------------------------------------- */
 function initContactForm() {
   const form = document.getElementById("contact-form");
@@ -151,19 +150,15 @@ function initContactForm() {
       return;
     }
 
-    // Endpoint henüz tanımlanmadıysa yerel test modunda çalıştır
     if (!FORM_ENDPOINT) {
-      console.log("Form Test Verisi:", { name, email, message });
       setFormStatus(
         statusEl,
-        "Test modu: Mesaj doğrulandı. Yayınlama aşamasında mail servisi bağlandığında gerçek gönderim aktif olacak.",
-        "success"
+        "Form gönderimi şu an aktif değil. Doğrudan brt.kosararslan@gmail.com adresinden ulaşabilirsiniz.",
+        "error"
       );
-      form.reset();
       return;
     }
 
-    // Gerçek form servisi bağlıysa POST isteği gönder
     submitBtn.disabled = true;
     submitBtn.textContent = "Gönderiliyor...";
     setFormStatus(statusEl, "", "");

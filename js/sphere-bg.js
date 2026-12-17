@@ -8,7 +8,7 @@
   window.__sphereBgInitialized = true;
 
   /* ------------------------------------------------------------------------
-     1. YAPILANDIRMA
+1. YAPILANDIRMA
      ------------------------------------------------------------------------ */
   const CONFIG = {
     desktopParticles: 420,
@@ -29,7 +29,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     2. SABİT CANVAS KATMANI
+2. SABİT CANVAS KATMANI
      ------------------------------------------------------------------------ */
   let canvas = document.getElementById("bg-canvas");
   if (!canvas) {
@@ -43,7 +43,7 @@
   if (!ctx) return;
 
   /* ------------------------------------------------------------------------
-     3. DURUM DEĞİŞKENLERİ
+3. DURUM DEĞİŞKENLERİ
      ------------------------------------------------------------------------ */
   let width = 0;
   let height = 0;
@@ -72,7 +72,7 @@
   let lastFrameTime = 0;
 
   /* ------------------------------------------------------------------------
-     4. KÜRE KONUMU (DOĞRUDAN #sphere-slot MERKEZİNE KİLİTLİ)
+4. KÜRE KONUMU (DOĞRUDAN #sphere-slot MERKEZİNE KİLİTLİ)
      ------------------------------------------------------------------------ */
   function updateSphereAnchor() {
     const slot = document.getElementById("sphere-slot");
@@ -94,7 +94,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. FİBONACCİ KÜRESİ & RASTGELE 3B UZAY KOORDİNATLARI
+5. FİBONACCİ KÜRESİ & RASTGELE 3B UZAY KOORDİNATLARI
      ------------------------------------------------------------------------ */
   function createParticles(count, startDispersed = false) {
     const list = new Array(count);
@@ -175,7 +175,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. ANİMASYON DÖNGÜSÜ (60 FPS, .sort() YOK, ARKA PLANDA DURUR)
+6. ANİMASYON DÖNGÜSÜ (60 FPS, .sort() YOK, ARKA PLANDA DURUR)
      ------------------------------------------------------------------------ */
   function animate(now) {
     if (document.hidden) {
@@ -298,7 +298,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. OLAY DİNLEYİCİLERİ
+7. OLAY DİNLEYİCİLERİ
      ------------------------------------------------------------------------ */
   window.addEventListener(
     "mousemove",
@@ -342,7 +342,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. KESİNTİSİZ SAYFA GEÇİŞİ (4 HTML DOSYALI SOFT-SPA)
+8. KESİNTİSİZ SAYFA GEÇİŞİ (4 HTML DOSYALI SOFT-SPA)
      ------------------------------------------------------------------------ */
   const loadedScripts = new Set(
     Array.from(document.querySelectorAll("script[src]")).map((s) =>
@@ -386,12 +386,14 @@
   }
 
   let isNavigating = false;
+  let currentPath = normalizePath(window.location.pathname);
 
   async function navigateTo(href, pushHistory = true) {
     if (isNavigating) return;
     const targetUrl = new URL(href, window.location.href);
+    const targetPath = normalizePath(targetUrl.pathname);
 
-    if (normalizePath(targetUrl.pathname) === normalizePath(window.location.pathname)) {
+    if (targetPath === currentPath) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -437,6 +439,7 @@
         window.history.pushState({ url: targetUrl.href }, "", targetUrl.href);
       }
 
+      currentPath = targetPath;
       updateActiveNav(targetUrl);
       window.scrollTo(0, 0);
       syncModeWithDom();
@@ -488,7 +491,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     9. BAŞLATMA
+9. BAŞLATMA
      ------------------------------------------------------------------------ */
   resize();
   syncModeWithDom();
