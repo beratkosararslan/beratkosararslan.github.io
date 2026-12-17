@@ -10,7 +10,9 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProjects();
   initCopyEmail();
   initContactForm();
+  initTurkeyClock();
 });
+
 
 /* --------------------------------------------------------------------------
 1. PROJE KARTLARINI DİNAMİK OLUŞTURMA (projeler.html)
@@ -191,4 +193,39 @@ function setFormStatus(element, text, type) {
   if (type) {
     element.classList.add(type);
   }
+}
+
+/* --------------------------------------------------------------------------
+4. ANLIK TÜRKİYE SAATİ (iletisim.html)
+   -------------------------------------------------------------------------- */
+let turkeyClockTimer = null;
+
+function initTurkeyClock() {
+  if (turkeyClockTimer) {
+    clearInterval(turkeyClockTimer);
+    turkeyClockTimer = null;
+  }
+
+  const clockEl = document.getElementById("tr-clock");
+  if (!clockEl) return;
+
+  const formatter = new Intl.DateTimeFormat("tr-TR", {
+    timeZone: "Europe/Istanbul",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  });
+
+  const updateClock = () => {
+    if (!document.body.contains(clockEl)) {
+      clearInterval(turkeyClockTimer);
+      turkeyClockTimer = null;
+      return;
+    }
+    clockEl.textContent = formatter.format(new Date());
+  };
+
+  updateClock();
+  turkeyClockTimer = setInterval(updateClock, 1000);
 }
